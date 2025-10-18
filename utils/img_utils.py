@@ -471,13 +471,15 @@ def extract_statistical_features(img: torch.Tensor,
                                  thresh_dark=0.02,
                                  thresh_saturation=0.98,
                                  space="rb",
+                                 mask = None,
                                  flatten=True):
     if not channel_first:
         img = img.permute(2, 0, 1)
     c, h, w = img.shape
     img = img.reshape(c, -1)
-    mask = (img.mean(dim=0) > thresh_dark) & torch.all(img < thresh_saturation,
-                                                       dim=0)
+    if mask is None:
+        mask = (img.mean(dim=0) > thresh_dark) & torch.all(img < thresh_saturation,
+                                                        dim=0)
     if mask.sum() != 0:
         img = img[:, mask]
     # 2. Average pixel

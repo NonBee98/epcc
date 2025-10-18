@@ -97,7 +97,7 @@ class LightningTrainer(L.LightningModule):
 
         wandb.log({"Val_ae": avg_ae})
 
-        if avg_ae < self.best_ae and self.current_epoch > 3:
+        if avg_ae < self.best_ae and self.current_epoch > int(self.args.epochs * 0.5):
             self.best_ae = avg_ae
             self.best_epoch = self.current_epoch
             torch.save(aes, os.path.join(self.save_dir, "best_ae_records.pth"))
@@ -204,14 +204,13 @@ def main(args):
     )
     val_loader = utils.data.DataLoader(
         valset,
-        batch_size=32,
+        batch_size=1,
         num_workers=args.num_workers,
         shuffle=False,
         persistent_workers=True,
         pin_memory=True,
         drop_last=False,
     )
-
 
     trainer = L.Trainer(
         max_epochs=epochs,

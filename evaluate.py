@@ -44,11 +44,12 @@ def wirte_cross_validation_results(output_dir, method_name, results):
     med_ae = 0
     best_quad = 0
     worst_quad = 0
-
+    tri_mean_ae = 0
     for i in range(len(results)):
         res = results[i]
         mean_ae += res['mean_ae']
         med_ae += res['med_ae']
+        tri_mean_ae += res['tri_mean_ae']
         best_quad += res['best_quad']
         worst_quad += res['worst_quad']
 
@@ -56,10 +57,12 @@ def wirte_cross_validation_results(output_dir, method_name, results):
     med_ae /= len(results)
     best_quad /= len(results)
     worst_quad /= len(results)
+    tri_mean_ae /= len(results)
 
     final_res = {
         'mean_ae': mean_ae,
         'med_ae': med_ae,
+        'tri_mean_ae': tri_mean_ae,
         'best_quad': best_quad,
         'worst_quad': worst_quad,
     }

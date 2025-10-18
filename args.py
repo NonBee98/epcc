@@ -49,10 +49,11 @@ def parse_func():
     parse.add_argument(
         "--cross_validation",
         type=int,
-        default=0,
+        default=1,
         help="whether to use cross validation, when it is true, \
               fold_num models will be trained and evaluated independently",
     )
+
     parse.add_argument(
         "--fold_num", type=int, default=5, help="the number of fold of cross validation"
     )

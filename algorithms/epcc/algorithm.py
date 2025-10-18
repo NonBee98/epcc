@@ -26,7 +26,7 @@ def _feature_select(img: torch.Tensor):
         edge_img,
         channel_first=True,
         thresh_dark=PCCParams.thresh_dark,
-        thresh_saturation=PCCParams.thresh_saturation)
+        thresh_saturation=float("inf"))
     feature_data = torch.cat([feature_data, edge_feature_data], dim=0)
 
     return feature_data

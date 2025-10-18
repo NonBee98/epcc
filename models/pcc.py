@@ -28,7 +28,7 @@ class PCC(nn.Module):
          i.e., the first_layer and last_layer.
         """
         super(PCC, self).__init__()
-        self.first_layer = nn.Linear(in_feature, neurons)
+        self.first_layer = nn.Sequential(nn.Linear(in_feature, neurons), nn.ReLU())
         self.hidden_layer = nn.ModuleList(
             [nn.Linear(neurons, neurons) for _ in range(layer_num)]
         )
